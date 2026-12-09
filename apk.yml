@@ -1,0 +1,92 @@
+name: APK yap
+on: [push, workflow_dispatch]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Android projesini hazirla
+        run: |
+          mkdir -p build-app/app/src/main/assets build-app/app/src/main/java/com/oyun/yildiz
+          cp index.html build-app/app/src/main/assets/
+          cd build-app
+          echo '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' | base64 -d > app/test.keystore
+
+          cat > settings.gradle <<'END'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          include ':app'
+          END
+
+          cat > app/build.gradle <<'END'
+          plugins { id 'com.android.application' version '8.5.2' }
+          android {
+              namespace 'com.oyun.yildiz'
+              compileSdk 34
+              defaultConfig {
+                  applicationId 'com.oyun.yildiz'
+                  minSdk 24
+                  targetSdk 34
+                  versionCode Integer.parseInt(System.getenv('GITHUB_RUN_NUMBER') ?: '1')
+                  versionName '1.0'
+              }
+              signingConfigs {
+                  debug {
+                      storeFile file('test.keystore')
+                      storePassword 'android'
+                      keyAlias 'androiddebugkey'
+                      keyPassword 'android'
+                  }
+              }
+          }
+          END
+
+          cat > app/src/main/AndroidManifest.xml <<'END'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+            <application android:label="Yıldız Kaçışı" android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
+              <activity android:name=".MainActivity" android:exported="true"
+                  android:screenOrientation="portrait"
+                  android:configChanges="orientation|screenSize|keyboardHidden">
+                <intent-filter>
+                  <action android:name="android.intent.action.MAIN" />
+                  <category android:name="android.intent.category.LAUNCHER" />
+                </intent-filter>
+              </activity>
+            </application>
+          </manifest>
+          END
+
+          cat > app/src/main/java/com/oyun/yildiz/MainActivity.java <<'END'
+          package com.oyun.yildiz;
+          import android.app.Activity;
+          import android.os.Bundle;
+          import android.webkit.WebView;
+
+          public class MainActivity extends Activity {
+              private WebView web;
+              @Override protected void onCreate(Bundle state) {
+                  super.onCreate(state);
+                  web = new WebView(this);
+                  web.getSettings().setJavaScriptEnabled(true);
+                  web.getSettings().setDomStorageEnabled(true);
+                  web.getSettings().setMediaPlaybackRequiresUserGesture(false);
+                  web.loadUrl("file:///android_asset/index.html");
+                  setContentView(web);
+              }
+              @Override protected void onPause() { super.onPause(); web.onPause(); web.pauseTimers(); }
+              @Override protected void onResume() { super.onResume(); web.resumeTimers(); web.onResume(); }
+          }
+          END
+      - name: Derle
+        run: gradle -p build-app assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YildizKacisi-apk
+          path: build-app/app/build/outputs/apk/debug/app-debug.apk
